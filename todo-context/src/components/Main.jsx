@@ -1,12 +1,12 @@
 
 import TaskList from './TaskList';
 
-function Main({ tasks }) {
+function Main() {
     return (
         <main className="main-container">
-            <TaskList title="Job Tasks" tasks={tasks.job} />
-            <TaskList title="Personal Tasks" tasks={tasks.personal} />
-            <TaskList title="Home Tasks" tasks={tasks.home} />
+            <TaskList title="Job Tasks" category="job" />
+            <TaskList title="Personal Tasks" category="personal" />
+            <TaskList title="Home Tasks" category="home" />
         </main>
     );
 }
