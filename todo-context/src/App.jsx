@@ -1,5 +1,14 @@
+import React from "react";
+import "./App.css";
+import { initialTasks } from "./data/initialTasks";
+import Layout from "./components/Layout";
+
+
 function App() {
-  return <h1>ToDo- Context-version</h1>;
+  const tasks = initialTasks;
+  return (
+    <Layout tasks={tasks} />
+  );
 
 }
 
