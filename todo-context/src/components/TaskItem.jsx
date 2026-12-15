@@ -20,7 +20,7 @@ function TaskItem({ task, category }) {
   }
 
   return (
-    <li className='task-item'>
+    <li className={task.completed ? 'task-item is-done' : 'task-item'}>
         <input type="checkbox" checked={task.completed} onChange={handleToggle}  />
         <span>{task.text}</span>
         <button onClick={handleDelete}>Delete</button>
