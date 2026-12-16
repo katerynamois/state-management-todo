@@ -1,11 +1,9 @@
 import TaskItem from './TaskItem';
 import AddTaskForm from './AddTaskForm';
-import { useContext } from 'react';
-import { TasksContext } from '../context/TasksContext';
+import { useSelector } from 'react-redux';
 
 function TaskList({ title, category }) {
-  const tasks = useContext(TasksContext);
-  const categoryTasks = tasks[category] || [];
+  const categoryTasks =  useSelector((state) => state.tasks[category]);
   return (
     <section className="task-list-container">
       <h2>{title}</h2>

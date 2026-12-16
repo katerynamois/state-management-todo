@@ -1,10 +1,10 @@
-import { useState, useContext } from "react";
-import { TasksDispatchContext } from "../context/TasksContext";
-
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { added } from '../store/tasksSlice';
 
 function AddTaskForm ({ category}) {
     const [text, setText] = useState('');
-    const dispatch = useContext(TasksDispatchContext);
+    const dispatch = useDispatch();
 
 
     function handleSubmit(e) {
@@ -12,12 +12,13 @@ function AddTaskForm ({ category}) {
 
         if (text.trim() === '') return;
 
-        dispatch({
-            type: 'added',
-            category: category,
-            id: Date.now(),
-            text: text.trim(),
-        });
+        dispatch(
+            added({
+                category: category,
+                id: Date.now(),
+                text: text.trim(),
+            })
+        );
         setText('');
     }
 

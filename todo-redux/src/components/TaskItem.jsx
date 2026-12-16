@@ -1,22 +1,28 @@
-import { TasksDispatchContext } from '../context/TasksContext';
-import { useContext } from 'react';
+import { useDispatch } from 'react-redux';
+import { changed, deleted} from '../store/tasksSlice';
+
 
 function TaskItem({ task, category }) {
-  const dispatch = useContext(TasksDispatchContext);
+  const dispatch = useDispatch();
 
   function handleToggle() {
-    dispatch({
-        type: 'changed',
-        category: category,
-        task: { ...task, completed: !task.completed},
-    });
+    dispatch(
+        changed({
+          category: category,
+          task: {
+            ...task,
+            completed: !task.completed
+          },
+        })
+    );
   }
   function handleDelete() {
-    dispatch({
-        type: 'deleted',
+    dispatch(
+      deleted({
         category: category,
         id: task.id,
-    });
+      })
+    );
   }
 
   return (
