@@ -4,7 +4,7 @@ function Layout() {
     return (
         <div className="layout-container">
             <header className="header-container">
-                <h1>ToDo - Context-version</h1>
+                <h1>ToDo - Redux-version</h1>
             </header>
             <Main/>
         </div>
