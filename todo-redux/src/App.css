@@ -1,0 +1,219 @@
+/* Design inspireret af et udkast lavet med Lovable, tilpasset til appens egne komponenter */
+
+:root {
+  --background: oklch(0.93 0.055 153);
+  --foreground: oklch(0.27 0.025 160);
+  --card: oklch(0.993 0.012 94);
+  --muted-foreground: oklch(0.5 0.035 157);
+  --mint: oklch(0.86 0.095 148);
+  --peach: oklch(0.89 0.092 76);
+  --coral: oklch(0.8 0.12 23);
+  --lemon: oklch(0.92 0.125 103);
+  --sky: oklch(0.82 0.085 204);
+  --font-sans: 'DM Sans', sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --paper-shadow: 0 15px 45px oklch(0.38 0.055 155 / 0.09),
+    0 3px 5px oklch(0.38 0.055 155 / 0.04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  background-color: var(--background);
+  background-image: radial-gradient(oklch(0.51 0.05 155 / 0.1) 0.7px, transparent 0.7px);
+  background-size: 8px 8px;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+/* Layout */
+.layout-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px 48px;
+  min-height: 100vh;
+}
+
+.header-container {
+  text-align: center;
+  padding: 40px 0 48px;
+}
+
+.header-container h1 {
+  font-family: var(--font-hand);
+  font-size: 66px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* Tre lister ved siden af hinanden */
+.main-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  align-items: start;
+}
+
+/* Hver liste er et stykke papir */
+.task-list-container {
+  position: relative;
+  background: var(--card);
+  padding: 40px 28px 24px;
+  border-radius: 12px 5px 15px 7px;
+  box-shadow: var(--paper-shadow);
+  transform: rotate(-0.65deg);
+}
+.task-list-container:nth-child(2) { transform: rotate(0.5deg); }
+.task-list-container:nth-child(3) { transform: rotate(-0.3deg); }
+
+/* Tape øverst på papiret */
+.task-list-container::before {
+  content: '';
+  position: absolute;
+  width: 120px;
+  height: 34px;
+  left: calc(50% - 60px);
+  top: -17px;
+  transform: rotate(-4deg);
+  background: oklch(0.87 0.055 98 / 0.65);
+}
+
+/* Overskrift med farvet "overstregning" bagved */
+.task-list-container h2 {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  font-family: var(--font-hand);
+  font-size: 30px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.task-list-container h2::before {
+  content: '';
+  position: absolute;
+  inset: 0 -9px -2px;
+  z-index: -1;
+  background: var(--peach);
+  border-radius: 35% 30% 33% 25% / 40% 50% 43% 40%;
+  transform: rotate(-3deg);
+}
+.task-list-container:nth-child(2) h2::before { background: var(--sky); }
+.task-list-container:nth-child(3) h2::before { background: var(--mint); }
+
+/* Formular */
+.add-task-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.add-task-form input {
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--muted-foreground);
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-hand);
+  font-size: 22px;
+  padding: 6px 0;
+}
+.add-task-form input::placeholder { color: var(--muted-foreground); opacity: 0.75; }
+.add-task-form button {
+  background: transparent;
+  border: 1px dashed var(--muted-foreground);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--foreground);
+}
+
+/* Opgaver */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-item {
+  position: relative;
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+}
+/* Håndtegnet linje under hver opgave */
+.task-item::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--foreground);
+  opacity: 0.85;
+  border-radius: 50%;
+  transform: rotate(0.25deg);
+}
+.task-item:nth-child(2n)::after { transform: rotate(-0.35deg); }
+
+.task-item span {
+  font-family: var(--font-hand);
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+.task-item.is-done span {
+  text-decoration: line-through;
+  color: var(--muted-foreground);
+}
+
+/* Skæv pastel-checkbox */
+.task-item input[type='checkbox'] {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: var(--lemon);
+  border-radius: 5px 3px 5px 3px;
+  transform: rotate(3deg);
+  transition: transform 0.15s;
+  cursor: pointer;
+}
+.task-item input[type='checkbox']:hover { transform: rotate(-6deg) scale(1.1); }
+.task-item input[type='checkbox']:checked::after {
+  content: '✓';
+  font-size: 18px;
+  color: var(--foreground);
+}
+
+/* Slet-knap: diskret, tydelig ved hover */
+.task-item button {
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  padding: 4px;
+  opacity: 0.3;
+  transition: opacity 0.15s;
+}
+.task-item:hover button,
+.task-item button:focus-visible { opacity: 1; }
+
+/* Mobil: listerne under hinanden */
+@media (max-width: 900px) {
+  .main-container { grid-template-columns: 1fr; gap: 44px; }
+  .header-container h1 { font-size: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
